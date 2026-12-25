@@ -3,16 +3,23 @@
 <title>Collab for Git</title>
 <style>
 *{box-sizing:border-box}body{background:#f6f6ef;color:#172e29;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0}main{max-width:610px;margin:auto;padding:7vh 24px}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:700;letter-spacing:-.6px;font-size:21px}svg{width:38px;height:38px}section{margin:9vh 0 36px}h1{font-size:clamp(36px,6vw,57px);letter-spacing:-.057em;line-height:1.06;margin:.4em 0}p{color:#495d56;max-width:480px}small,code{font:14px/1.6 ui-monospace,monospace}small{color:#326453;letter-spacing:.06em;text-transform:uppercase}button{border:1px solid #bac9bd;color:inherit;border-radius:11px;background:transparent;padding:13px 20px;font:600 15px system-ui;cursor:pointer}button:first-child{background:#194f42;color:white;border-color:#194f42}button:hover{filter:brightness(1.2)}.row{margin-top:28px}pre{background:#132b27;color:#dcf5df;padding:21px;border-radius:14px;overflow:auto}b{color:#94dab1}footer{border-top:1px solid #cad4ca;padding:20px 0;color:#50645a;font-size:14px}#feedback{min-height:24px}summary{cursor:pointer;font-weight:600}details{margin:22px 0 40px}
+a{color:#194f42;text-underline-offset:3px}header a{margin-left:auto;font-size:15px;letter-spacing:0}a.download{display:inline-block;background:#194f42;color:white;padding:12px 18px;text-decoration:none;border-radius:10px;font-weight:600}a.download:hover{background:#10382d}pre{white-space:pre-wrap;overflow-wrap:anywhere}#install{padding-top:10px}#install p{font-size:15px}#install a{font-weight:600}
 </style>
-<main><header><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#194f42"/><g stroke="#caf3c6" stroke-width="2.5"><path d="M12 12v16M28 12c0 13-16 3-16 16"/><circle cx="12" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="12" cy="30" r="3"/></g></svg>Collab for Git</header>
+<main><header><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#194f42"/><g stroke="#caf3c6" stroke-width="2.5"><path d="M12 12v16M28 12c0 13-16 3-16 16"/><circle cx="12" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="12" cy="30" r="3"/></g></svg>Collab for Git<a href="https://github.com/he1d1/collab" rel="noreferrer">GitHub ↗</a></header>
 <section><small id="tag">Peer-to-peer collaboration</small><h1 id="headline">Two checkouts.<br>One working tree.</h1>
 <p id="intro">Edit together in your own tools. Saved changes sync in the background while each developer keeps their own staging area and commits.</p>
 <div id="actions" hidden><div class="row"><button id="open">Open in Collab</button><button id="copy">Copy invite link</button></div><p id="feedback" role="status"></p></div>
-<div id="host"><p>With Collab installed, run these commands inside your checkout.</p>
-<pre><code><b>$</b> git config --local collab.signaling \
-  wss://collab.heidi.codes
-<b>$</b> git collab</code></pre></div>
-<details id="steps"><summary>Join from a terminal</summary><p>Open a clean clone on the same branch and commit. Run this command and paste the private link at the prompt.</p><pre><code><b>$</b> git collab join -</code></pre><p>Approve the peer in the menu bar or check <code>git collab status</code> for the approval command.</p></details></section>
+<div id="host">
+<div class="row"><a class="download" href="https://github.com/he1d1/collab/releases/download/v0.19.0-preview.2/collab-for-git.tar.gz">Download source ↓</a><a href="https://github.com/he1d1/collab#build">Build instructions</a></div>
+<div id="install"><h2>Install on Apple Silicon</h2>
+<p>With Apple Command Line Tools and Homebrew installed, run these commands to build the CLI and WebRTC locally.</p>
+<pre><code>brew install libgit2 openssl@3 python@3.12
+curl -fsSL https://collab.heidi.codes/install.sh | sh
+export PATH="$HOME/.local/bin:$PATH"</code></pre>
+<p><a href="https://github.com/he1d1/collab/blob/v0.19.0-preview.2/tools/install-source.sh">Inspect the installer</a> · <a href="https://github.com/he1d1/collab/releases/tag/v0.19.0-preview.2">Release checksums</a></p>
+<p>Inside a checkout, start a session and share the private link.</p>
+<pre><code>git collab start</code></pre></div></div>
+<details id="steps"><summary>Join from a terminal</summary><p>Need Collab? <a href="/" target="_blank" rel="noreferrer">Install it first</a>.</p><p>Open a clean clone on the same branch and commit. Run this command and paste the private link at the prompt.</p><pre><code><b>$</b> git collab join -</code></pre><p>Approve the peer in the menu bar or check <code>git collab status</code> for the approval command.</p></details></section>
 <footer>Private invitations &middot; Encrypted WebRTC &middot; No account required</footer></main>
 <script>
 const byId = id => document.getElementById(id);

@@ -82,6 +82,9 @@ export default {
     const url = new URL(request.url);
     if (request.method !== "GET" && request.method !== "HEAD")
       return new Response(null, {status: 405});
+    if (url.pathname === "/install.sh" && !url.search) {
+      return Response.redirect("https://github.com/he1d1/collab/releases/download/v0.19.0-preview.2/install.sh", 302);
+    }
     if (url.pathname === "/" && request.headers.get("Upgrade")?.toLowerCase() === "websocket") {
       if (request.headers.has("Origin") || url.search)
         return new Response(null, {status: 403});
