@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Collab for Git</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6ef;color:#172e29;font:16px/1.55 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0}main{max-width:610px;margin:auto;padding:7vh 24px}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:700;letter-spacing:-.6px;font-size:21px}svg{width:38px;height:38px}section{margin:9vh 0 36px}h1{font-size:clamp(36px,6vw,57px);letter-spacing:-.057em;line-height:1.06;margin:.4em 0}p{color:#495d56;max-width:480px}small,code{font:14px/1.6 ui-monospace,monospace}small{color:#326453;letter-spacing:.06em;text-transform:uppercase}button{border:1px solid #bac9bd;color:inherit;border-radius:11px;background:transparent;padding:13px 20px;font:600 15px system-ui;cursor:pointer}button:first-child{background:#194f42;color:white;border-color:#194f42}button:hover{filter:brightness(1.2)}.row{margin-top:28px}pre{background:#132b27;color:#dcf5df;padding:21px;border-radius:14px;overflow:auto}b{color:#94dab1}footer{border-top:1px solid #cad4ca;padding:20px 0;color:#50645a;font-size:14px}#feedback{min-height:24px}summary{cursor:pointer;font-weight:600}details{margin:22px 0 40px}
+</style>
+<main><header><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#194f42"/><g stroke="#caf3c6" stroke-width="2.5"><path d="M12 12v16M28 12c0 13-16 3-16 16"/><circle cx="12" cy="10" r="3"/><circle cx="28" cy="10" r="3"/><circle cx="12" cy="30" r="3"/></g></svg>Collab for Git</header>
+<section><small id="tag">Peer-to-peer collaboration</small><h1 id="headline">Two checkouts.<br>One working tree.</h1>
+<p id="intro">Edit together in your own tools. Saved changes sync in the background while each developer keeps their own staging area and commits.</p>
+<div id="actions" hidden><div class="row"><button id="open">Open in Collab</button><button id="copy">Copy invite link</button></div><p id="feedback" role="status"></p></div>
+<div id="host"><p>With Collab installed, run these commands inside your checkout.</p>
+<pre><code><b>$</b> git config --local collab.signaling \
+  wss://collab.heidi.codes
+<b>$</b> git collab</code></pre></div>
+<details id="steps"><summary>Join from a terminal</summary><p>Open a clean clone on the same branch and commit. Run this command and paste the private link at the prompt.</p><pre><code><b>$</b> git collab join -</code></pre><p>Approve the peer in the menu bar or check <code>git collab status</code> for the approval command.</p></details></section>
+<footer>Private invitations &middot; Encrypted WebRTC &middot; No account required</footer></main>
+<script>
+const byId = id => document.getElementById(id);
+if (location.pathname === "/join") {
+  const match = /^#c1\.(\d{1,10})\.[0-9a-f]{64}\.[0-9a-f]{64}$/.exec(location.hash);
+  const valid = () => match && Number(match[1]) > Date.now()/1000;
+  const link = location.href;
+  byId("host").hidden = true;
+  byId("tag").textContent = "Private invitation";
+  function render() {
+    byId("actions").hidden = !valid();
+    byId("steps").hidden = !valid();
+    byId("headline").textContent = valid() ? "Join a coding session" : "Request a fresh invite";
+    byId("intro").textContent = valid() ? "Choose a clean clone on the same branch and commit. Approving gives the other person access to branch history and permission to edit files. Only join someone you trust." : "This invitation is missing, invalid or expired. Ask your collaborator for a new link.";
+  }
+  render();
+  setInterval(render, 5000);
+  byId("open").onclick = () => {
+    if (!valid()) return render();
+    byId("feedback").textContent = "If Collab doesn’t open, use the terminal instructions below.";
+    location.href = "collab://join" + location.hash;
+  };
+  byId("copy").onclick = async () => {
+    if (!valid()) return render();
+    try { await navigator.clipboard.writeText(link); byId("feedback").textContent = "Private link copied."; }
+    catch { byId("feedback").textContent = "Copy the full link from your address bar."; }
+  };
+}
+</script></html>

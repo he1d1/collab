@@ -1,0 +1,3 @@
+ok  FSKit probe, activate, peer read, paged enumeration, create, binary write, truncate, rename, stale remove, open unlink, read, sync, unload
+ok  a folder/result b'Mac\x00FS' HEAD and index unchanged
+ok  b folder/result b'Mac\x00FS' HEAD and index unchanged

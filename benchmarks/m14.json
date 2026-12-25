@@ -1,0 +1,109 @@
+{
+  "history": {
+    "M13": {
+      "operations": 1000000,
+      "index_s": 6.9893,
+      "compact_s": 7.2153,
+      "undo_s": 1.554,
+      "reopen_s": 2.3511,
+      "peak_kib": 661804,
+      "source_before_join_kib": 326164,
+      "join_s": 7.3727,
+      "checkpoint_bytes": 10132699,
+      "source_peak_kib": 539760,
+      "receiver_peak_kib": 642828,
+      "source_after_join_kib": 326196,
+      "receiver_after_join_kib": 153924
+    },
+    "M14": {
+      "operations": 1000000,
+      "index_s": 6.5466,
+      "compact_s": 6.5769,
+      "undo_s": 1.238,
+      "reopen_s": 2.1885,
+      "peak_kib": 98416,
+      "source_before_join_kib": 9168,
+      "join_s": 7.4799,
+      "checkpoint_bytes": 10132699,
+      "source_peak_kib": 233824,
+      "receiver_peak_kib": 235364,
+      "source_after_join_kib": 9952,
+      "receiver_after_join_kib": 6212
+    }
+  },
+  "checkout": {
+    "M14": [
+      {
+        "files": 1,
+        "samples": 30,
+        "seed_ms": 41.6,
+        "local": {
+          "median_ms": 13.16,
+          "p95_ms": 16.01,
+          "max_ms": 21.13
+        },
+        "peer": {
+          "median_ms": 16.34,
+          "p95_ms": 19.38,
+          "max_ms": 24.5
+        },
+        "compact_ms": 25.22,
+        "writer_peak_kib": 5504,
+        "reader_peak_kib": 5468
+      },
+      {
+        "files": 1000,
+        "samples": 30,
+        "seed_ms": 416.06,
+        "local": {
+          "median_ms": 13.4,
+          "p95_ms": 54.2,
+          "max_ms": 98.62
+        },
+        "peer": {
+          "median_ms": 16.47,
+          "p95_ms": 62.95,
+          "max_ms": 101.07
+        },
+        "compact_ms": 221.46,
+        "writer_peak_kib": 12652,
+        "reader_peak_kib": 9156
+      },
+      {
+        "files": 10000,
+        "samples": 30,
+        "seed_ms": 4394.45,
+        "local": {
+          "median_ms": 17.85,
+          "p95_ms": 28.24,
+          "max_ms": 65.97
+        },
+        "peer": {
+          "median_ms": 21.65,
+          "p95_ms": 29.48,
+          "max_ms": 69.41
+        },
+        "compact_ms": 2116.74,
+        "writer_peak_kib": 92188,
+        "reader_peak_kib": 74808
+      }
+    ]
+  },
+  "additional_run": {
+    "M14": {
+      "operations": 1000000,
+      "index_s": 7.337,
+      "compact_s": 7.5192,
+      "undo_s": 1.3407,
+      "reopen_s": 2.5978,
+      "peak_kib": 98364,
+      "source_before_join_kib": 9156,
+      "join_s": 7.9302,
+      "checkpoint_bytes": 10132704,
+      "source_peak_kib": 234392,
+      "receiver_peak_kib": 235260,
+      "source_after_join_kib": 9952,
+      "receiver_after_join_kib": 6212
+    }
+  }
+}

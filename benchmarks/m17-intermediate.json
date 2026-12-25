@@ -1,0 +1,1 @@
+{"workload": "alternating-atomic-save", "files": 10000, "samples": 30, "seed_ms": 9234.67, "local": {"median_ms": 0.51, "p95_ms": 4.89, "max_ms": 7.26}, "peer": {"median_ms": 287.63, "p95_ms": 4593.45, "max_ms": 7994.86}, "compact_ms": 4262.2, "writer_peak_kib": null, "reader_peak_kib": null}

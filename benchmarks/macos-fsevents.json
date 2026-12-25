@@ -1,0 +1,1 @@
+{"files": 1000, "samples": 30, "seed_ms": 541.9, "local": {"median_ms": 29.55, "p95_ms": 30.97, "max_ms": 31.12}, "peer": {"median_ms": 31.27, "p95_ms": 32.59, "max_ms": 32.95}, "compact_ms": 348.42, "writer_peak_kib": null, "reader_peak_kib": null}

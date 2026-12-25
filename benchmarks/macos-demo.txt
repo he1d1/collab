@@ -1,0 +1,9 @@
+Two independent clones at ded1ba0c6673
+WebRTC connected. Signaling server stopped.
+Bob reads hello from Alice
+Alice reads reply from Bob
+Alice index = 'hello from Alice'  HEAD unchanged
+session=0748c49c39e2c5d3679bf64e10c4885acfac60f1 connector=running self=be4d8ba4e532313c links=1 sync=acked peers=19330f7ef0d56e01
+Bob index = 'hello'  HEAD unchanged
+session=0748c49c39e2c5d3679bf64e10c4885acfac60f1 connector=running self=19330f7ef0d56e01 links=1 sync=acked peers=be4d8ba4e532313c
+Both daemons restarted, recovered the reply and stopped. Git fsck passed.

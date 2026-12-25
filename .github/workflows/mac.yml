@@ -1,0 +1,51 @@
+name: Test macOS and release source
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      MACOSX_DEPLOYMENT_TARGET: '15.0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Build and test from source
+        run: |
+          test "$(uname -m)" = arm64
+          brew install libgit2 openssl@3
+          sh tools/setup-demo.sh
+          .venv/bin/python tests/background.py
+  publish:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'he1d1/collab'
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Package tracked source only
+        run: bash tools/package-source.sh "$GITHUB_REF_NAME"
+      - name: Publish source and installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          shasum -a 256 -c SHA256SUMS.source
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "Collab for Git $GITHUB_REF_NAME" \
+            --notes 'Source preview. The installer builds the CLI and WebRTC on your Apple Silicon Mac. Requires Apple Command Line Tools, Homebrew, libgit2, openssl@3 and python@3.12. See the README for instructions.' \
+            install.sh SHA256SUMS.source collab-for-git.tar.gz

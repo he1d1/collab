@@ -1,0 +1,86 @@
+{
+  "history": {
+    "M14": {
+      "operations": 1000000,
+      "index_s": 6.5466,
+      "compact_s": 6.5769,
+      "undo_s": 1.238,
+      "reopen_s": 2.1885,
+      "peak_kib": 98416,
+      "source_before_join_kib": 9168,
+      "join_s": 7.4799,
+      "checkpoint_bytes": 10132699,
+      "source_peak_kib": 233824,
+      "receiver_peak_kib": 235364,
+      "source_after_join_kib": 9952,
+      "receiver_after_join_kib": 6212
+    },
+    "M15": {
+      "operations": 1000000,
+      "index_s": 9.6854,
+      "compact_s": 8.2749,
+      "undo_s": 1.4176,
+      "reopen_s": 2.2766,
+      "peak_kib": 98320,
+      "source_before_join_kib": 9132,
+      "source_prejoin_peak_kib": 95384,
+      "join_s": 6.7981,
+      "checkpoint_bytes": 10132701,
+      "source_peak_kib": 95384,
+      "receiver_peak_kib": 23200,
+      "source_after_join_kib": 10276,
+      "receiver_after_join_kib": 7224
+    }
+  },
+  "M15_compacted_source": {
+    "operations": 1000000,
+    "index_s": 7.0546,
+    "compact_s": 6.7447,
+    "undo_s": 1.2096,
+    "reopen_s": 2.3801,
+    "peak_kib": 98484,
+    "compacted_source": true,
+    "source_before_join_kib": 5112,
+    "source_prejoin_peak_kib": 9328,
+    "join_s": 6.3401,
+    "checkpoint_bytes": 10132700,
+    "source_peak_kib": 44340,
+    "receiver_peak_kib": 23316,
+    "source_after_join_kib": 7352,
+    "receiver_after_join_kib": 7224
+  },
+  "cross_version": {
+    "M14_source": {
+      "operations": 33000,
+      "index_s": 0.5265,
+      "compact_s": 0.3266,
+      "undo_s": 0.0527,
+      "reopen_s": 0.0839,
+      "peak_kib": 17796,
+      "source_before_join_kib": 6928,
+      "source_prejoin_peak_kib": 11928,
+      "join_s": 0.36,
+      "checkpoint_bytes": 334677,
+      "source_peak_kib": 16168,
+      "receiver_peak_kib": 12420,
+      "source_after_join_kib": 6996,
+      "receiver_after_join_kib": 6876
+    },
+    "M14_receiver": {
+      "operations": 33000,
+      "index_s": 0.2641,
+      "compact_s": 0.2959,
+      "undo_s": 0.0451,
+      "reopen_s": 0.064,
+      "peak_kib": 17640,
+      "source_before_join_kib": 6972,
+      "source_prejoin_peak_kib": 11792,
+      "join_s": 0.3652,
+      "checkpoint_bytes": 334677,
+      "source_peak_kib": 11792,
+      "receiver_peak_kib": 17540,
+      "source_after_join_kib": 8312,
+      "receiver_after_join_kib": 5872
+    }
+  }
+}

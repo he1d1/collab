@@ -1,0 +1,136 @@
+{
+  "checkout": {
+    "M12": [
+      {
+        "files": 1,
+        "samples": 30,
+        "seed_ms": 44.59,
+        "local": {
+          "median_ms": 14.76,
+          "p95_ms": 19.76,
+          "max_ms": 23.17
+        },
+        "peer": {
+          "median_ms": 106.62,
+          "p95_ms": 108.59,
+          "max_ms": 110.43
+        },
+        "compact_ms": 25.8,
+        "writer_peak_kib": 5548,
+        "reader_peak_kib": 5520
+      },
+      {
+        "files": 1000,
+        "samples": 30,
+        "seed_ms": 1288.23,
+        "local": {
+          "median_ms": 53.09,
+          "p95_ms": 72.99,
+          "max_ms": 95.2
+        },
+        "peer": {
+          "median_ms": 161.97,
+          "p95_ms": 185.09,
+          "max_ms": 194.19
+        },
+        "compact_ms": 203.22,
+        "writer_peak_kib": 13028,
+        "reader_peak_kib": 9368
+      },
+      {
+        "files": 10000,
+        "samples": 30,
+        "seed_ms": 18107.59,
+        "local": {
+          "median_ms": 411.99,
+          "p95_ms": 553.1,
+          "max_ms": 556.4
+        },
+        "peer": {
+          "median_ms": 1231.85,
+          "p95_ms": 1439.1,
+          "max_ms": 1453.23
+        },
+        "compact_ms": 1233.16,
+        "writer_peak_kib": 84540,
+        "reader_peak_kib": 69964
+      }
+    ],
+    "M13": [
+      {
+        "files": 1,
+        "samples": 30,
+        "seed_ms": 42.57,
+        "local": {
+          "median_ms": 13.78,
+          "p95_ms": 21.87,
+          "max_ms": 27.66
+        },
+        "peer": {
+          "median_ms": 17.15,
+          "p95_ms": 28.81,
+          "max_ms": 32.87
+        },
+        "compact_ms": 29.05,
+        "writer_peak_kib": 5432,
+        "reader_peak_kib": 5440
+      },
+      {
+        "files": 1000,
+        "samples": 30,
+        "seed_ms": 469.39,
+        "local": {
+          "median_ms": 14.91,
+          "p95_ms": 30.9,
+          "max_ms": 72.52
+        },
+        "peer": {
+          "median_ms": 17.73,
+          "p95_ms": 34.54,
+          "max_ms": 74.99
+        },
+        "compact_ms": 233.25,
+        "writer_peak_kib": 12564,
+        "reader_peak_kib": 12616
+      },
+      {
+        "files": 10000,
+        "samples": 30,
+        "seed_ms": 4313.26,
+        "local": {
+          "median_ms": 19.34,
+          "p95_ms": 22.12,
+          "max_ms": 27.47
+        },
+        "peer": {
+          "median_ms": 22.98,
+          "p95_ms": 32.16,
+          "max_ms": 104.52
+        },
+        "compact_ms": 1546.23,
+        "writer_peak_kib": 102776,
+        "reader_peak_kib": 79612
+      }
+    ]
+  },
+  "history": {
+    "M12": {
+      "operations": 1000000,
+      "index_s": 9.7533,
+      "compact_s": 10.7228,
+      "undo_s": 3.1273,
+      "reopen_s": 3.3237,
+      "peak_kib": 810360
+    },
+    "M13": {
+      "operations": 1000000,
+      "index_s": 7.4945,
+      "compact_s": 7.3046,
+      "undo_s": 1.292,
+      "reopen_s": 2.4722,
+      "peak_kib": 661920,
+      "join_s": 6.8816,
+      "checkpoint_bytes": 10132701
+    }
+  }
+}
